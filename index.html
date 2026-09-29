@@ -34,12 +34,22 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding-top:8px;padding-bottom:8px;}
   nav .brand{color:var(--cream);font-weight:700;font-size:15px;letter-spacing:0.02em;}
   nav .brand span{color:var(--green-bright);}
-  nav ul{list-style:none;display:flex;gap:22px;}
+  nav ul{list-style:none;display:flex;gap:22px;margin-left:auto;}
   nav a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;transition:color .15s;}
+  nav .lang-toggle{
+    margin-left:22px;
+    background:transparent;border:1px solid var(--green);border-radius:20px;
+    color:var(--green-bright);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:0.03em;
+    padding:6px 14px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,color .15s;
+  }
+  nav .lang-toggle:hover{background:var(--green);color:var(--black);}
+  nav .lang-toggle:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px;}
   @media(max-width:600px){
-    nav .wrap{flex-wrap:wrap;justify-content:center;row-gap:8px;}
-    nav .brand{width:100%;text-align:center;}
-    nav ul{width:100%;justify-content:center;text-align:center;}
+    nav .wrap{flex-wrap:wrap;justify-content:space-between;row-gap:8px;}
+    nav .brand{flex:1;}
+    nav .lang-toggle{order:2;margin-left:10px;padding:5px 11px;font-size:12px;}
+    nav ul{order:3;width:100%;justify-content:center;text-align:center;margin-left:0;}
   }
   nav a:hover{color:var(--green-bright);}
   nav .cta{
@@ -186,10 +196,11 @@
   <div class="wrap">
     <div class="brand">NIVETHAN <span>SETHUPATHI</span></div>
     <ul>
-      <li><a href="#issues">Issues</a></li>
-      <li><a href="#involved">Get Involved</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#issues" data-i18n="nav_issues">Issues</a></li>
+      <li><a href="#involved" data-i18n="nav_involved">Get Involved</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
     </ul>
+    <button type="button" class="lang-toggle" id="lang-toggle" lang="es" aria-label="Cambiar a español">Español</button>
   </div>
 </nav>
 
@@ -198,40 +209,40 @@
     <img src="images/niv-hero.jpg" alt="Nivethan Sethupathi">
   </div>
   <div class="hero-text">
-    <span class="eyebrow">Warrenville · Ward 2 · City Council</span>
-    <h1>Nivethan Sethupathi <em>for Alderperson</em></h1>
-    <p class="sub">Warrenville deserves a council that actually listens. I'm running to remove the Flock surveillance cameras, finally tackle our brutally hard water, and bring participatory budgeting to Warrenville.</p>
+    <span class="eyebrow" data-i18n="eyebrow">Warrenville · Ward 2 · City Council</span>
+    <h1 data-i18n="h1">Nivethan Sethupathi <em>for Alderperson</em></h1>
+    <p class="sub" data-i18n="hero_sub">Warrenville deserves a council that actually listens. I'm running to remove the Flock surveillance cameras, finally tackle our brutally hard water, and bring participatory budgeting to Warrenville.</p>
     <div class="hero-btns">
-      <a class="btn btn-primary" href="#involved">Get Involved</a>
-      <a class="btn btn-outline" href="#issues">See the Issues</a>
+      <a class="btn btn-primary" href="#involved" data-i18n="btn_involved">Get Involved</a>
+      <a class="btn btn-outline" href="#issues" data-i18n="btn_issues">See the Issues</a>
     </div>
   </div>
 </header>
 
 <section class="section" id="issues">
   <div class="wrap">
-    <div class="kicker">Where I Stand</div>
-    <h2>The Issues That Brought Me In</h2>
-    <p class="lead">Three priorities I'll bring to city council.</p>
+    <div class="kicker" data-i18n="issues_kicker">Where I Stand</div>
+    <h2 data-i18n="issues_h2">The Issues That Brought Me In</h2>
+    <p class="lead" data-i18n="issues_lead">Three priorities I'll bring to city council.</p>
 
     <div class="issues">
       <div class="issue-card">
-        <h3>Remove the Flock Cameras</h3>
-        <p>Warrenville residents have repeatedly asked the council to remove the Flock license-plate cameras installed around our neighborhoods. That request has gone unanswered. I'll push to take them down and put decisions like this back in residents' hands.</p>
+        <h3 data-i18n="flock_h3">Remove the Flock Cameras</h3>
+        <p data-i18n="flock_p">Warrenville residents have repeatedly asked the council to remove the Flock license-plate cameras installed around our neighborhoods. That request has gone unanswered. I'll push to take them down and put decisions like this back in residents' hands.</p>
       </div>
 
       <div class="issue-card">
-        <h3>Fix Our Water Hardness</h3>
-        <p>Warrenville's water tests at 24–26 grains per gallon of hardness — more than double the 10.5-grain threshold that defines "very hard" water. That means more scale buildup and shorter-lived appliances. I'll push the city to explore central softening so residents aren't left to solve it individually.</p>
+        <h3 data-i18n="water_h3">Fix Our Water Hardness</h3>
+        <p data-i18n="water_p">Warrenville's water tests at 24–26 grains per gallon of hardness — more than double the 10.5-grain threshold that defines "very hard" water. That means more scale buildup and shorter-lived appliances. I'll push the city to explore central softening so residents aren't left to solve it individually.</p>
         <div class="stat-row">
-          <div class="stat"><span class="num">24–26 grains</span><span class="label">Warrenville's Current Hardness</span></div>
-          <div class="stat"><span class="num">10.5+ grains</span><span class="label">Where "Very Hard" Starts</span></div>
+          <div class="stat"><span class="num" data-i18n="stat1_num">24–26 grains</span><span class="label" data-i18n="stat1_label">Warrenville's Current Hardness</span></div>
+          <div class="stat"><span class="num" data-i18n="stat2_num">10.5+ grains</span><span class="label" data-i18n="stat2_label">Where "Very Hard" Starts</span></div>
         </div>
       </div>
 
       <div class="issue-card">
-        <h3>Let Residents Shape the Budget</h3>
-        <p>Residents should have a direct say in how the city spends their money. As a software engineer, I want to build technology that supports participatory budgeting — letting residents propose, discuss, and vote on how city funds are spent.</p>
+        <h3 data-i18n="budget_h3">Let Residents Shape the Budget</h3>
+        <p data-i18n="budget_p">Residents should have a direct say in how the city spends their money. As a software engineer, I want to build technology that supports participatory budgeting — letting residents propose, discuss, and vote on how city funds are spent.</p>
       </div>
     </div>
   </div>
@@ -239,30 +250,30 @@
 
 <section class="section about" id="about">
   <div class="wrap about-inner">
-    <div class="kicker">Who I Am</div>
-    <h2>About Me</h2>
-    <p>My name is Nivethan Sethupathi and I'm hoping to represent Warrenville's Ward 2. I'm originally from down the road in Wheaton, lived in Chicago for nine years, and moved to Warrenville in 2021. I'm currently a software engineer, but I also worked as a social worker in Chicago during my previous career.</p>
-    <p>I'm all about community participation in local politics. It would be an honor to represent you!</p>
+    <div class="kicker" data-i18n="about_kicker">Who I Am</div>
+    <h2 data-i18n="about_h2">About Me</h2>
+    <p data-i18n="about_p1">My name is Nivethan Sethupathi and I'm hoping to represent Warrenville's Ward 2. I'm originally from down the road in Wheaton, lived in Chicago for nine years, and moved to Warrenville in 2021. I'm currently a software engineer, but I also worked as a social worker in Chicago during my previous career.</p>
+    <p data-i18n="about_p2">I'm all about community participation in local politics. It would be an honor to represent you!</p>
   </div>
 </section>
 
 <section class="section section-alt" id="involved">
   <div class="wrap">
-    <div class="kicker">Take Action</div>
-    <h2>Get Involved</h2>
-    <p class="lead">Ward 2 wins this by showing up. Here's how to help.</p>
+    <div class="kicker" data-i18n="involved_kicker">Take Action</div>
+    <h2 data-i18n="involved_h2">Get Involved</h2>
+    <p class="lead" data-i18n="involved_lead">Ward 2 wins this by showing up. Here's how to help.</p>
     <div class="involve-grid">
       <div class="involve-card">
-        <h4>Talk to Your Neighbors</h4>
-        <p>Let people on your street know a candidate is actually listening on Flock cameras and water quality.</p>
+        <h4 data-i18n="neighbors_h4">Talk to Your Neighbors</h4>
+        <p data-i18n="neighbors_p">Let people on your street know a candidate is actually listening on Flock cameras and water quality.</p>
       </div>
       <div class="involve-card">
-        <h4>Volunteer</h4>
-        <p>Help with canvassing, yard signs, or a few hours at a community event before election day.</p>
+        <h4 data-i18n="volunteer_h4">Volunteer</h4>
+        <p data-i18n="volunteer_p">Help with canvassing, yard signs, or a few hours at a community event before election day.</p>
       </div>
       <div class="involve-card">
-        <h4>Show Up to Vote</h4>
-        <p>Make sure you're registered at your current Ward 2 address and have a plan to vote.</p>
+        <h4 data-i18n="vote_h4">Show Up to Vote</h4>
+        <p data-i18n="vote_p">Make sure you're registered at your current Ward 2 address and have a plan to vote.</p>
       </div>
     </div>
   </div>
@@ -270,11 +281,89 @@
 
 <footer id="contact">
   <div class="wrap">
-    <div class="fname">Nivethan Sethupathi for Alderperson</div>
-    <p>Questions or want to volunteer? <a class="email" href="mailto:nivethan.sethupathi@gmail.com">nivethan.sethupathi@gmail.com</a></p>
-    <div class="disclaimer">Paid for by Friends for Nivethan Sethupathi</div>
+    <div class="fname" data-i18n="footer_name">Nivethan Sethupathi for Alderperson</div>
+    <p data-i18n="footer_contact">Questions or want to volunteer? <a class="email" href="mailto:nivethan.sethupathi@gmail.com">nivethan.sethupathi@gmail.com</a></p>
+    <div class="disclaimer" data-i18n="footer_paid">Paid for by Friends for Nivethan Sethupathi</div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var es = {
+    _title: "Nivethan Sethupathi para Concejal",
+    nav_issues: "Propuestas",
+    nav_involved: "Participa",
+    nav_contact: "Contacto",
+    eyebrow: "Warrenville · Distrito 2 · Concejo Municipal",
+    h1: "Nivethan Sethupathi <em>para Concejal</em>",
+    hero_sub: "Warrenville merece un concejo municipal que realmente escuche. Me postulo para retirar las cámaras de vigilancia Flock, resolver por fin el problema de nuestra agua extremadamente dura e implementar el presupuesto participativo en Warrenville.",
+    btn_involved: "Participa",
+    btn_issues: "Ver las propuestas",
+    issues_kicker: "Mi postura",
+    issues_h2: "Los temas que me motivaron a postularme",
+    issues_lead: "Tres prioridades que llevaré al concejo municipal.",
+    flock_h3: "Retirar las cámaras Flock",
+    flock_p: "Los residentes de Warrenville le han pedido repetidamente al concejo que retire las cámaras lectoras de placas Flock instaladas en nuestros vecindarios. Esa petición no ha recibido respuesta. Lucharé para que las retiren y para que decisiones como esta vuelvan a estar en manos de los residentes.",
+    water_h3: "Resolver la dureza del agua",
+    water_p: "El agua de Warrenville mide entre 24 y 26 granos por galón de dureza: más del doble del umbral de 10.5 granos que define el agua “muy dura”. Eso significa más acumulación de sarro y electrodomésticos que duran menos. Impulsaré que la ciudad estudie un sistema de ablandamiento centralizado para que los residentes no tengan que resolverlo por su cuenta.",
+    stat1_num: "24–26 granos",
+    stat1_label: "Dureza actual en Warrenville",
+    stat2_num: "10.5+ granos",
+    stat2_label: "Donde empieza el agua “muy dura”",
+    budget_h3: "Que los residentes decidan el presupuesto",
+    budget_p: "Los residentes deben tener voz directa en cómo la ciudad gasta su dinero. Como ingeniero de software, quiero crear tecnología que apoye el presupuesto participativo, para que los residentes puedan proponer, debatir y votar sobre cómo se gastan los fondos de la ciudad.",
+    about_kicker: "Quién soy",
+    about_h2: "Sobre mí",
+    about_p1: "Me llamo Nivethan Sethupathi y espero representar al Distrito 2 de Warrenville. Soy de Wheaton, aquí al lado, viví nueve años en Chicago y me mudé a Warrenville en 2021. Actualmente soy ingeniero de software, pero en mi carrera anterior trabajé como trabajador social en Chicago.",
+    about_p2: "Creo firmemente en la participación de la comunidad en la política local. ¡Sería un honor representarlos!",
+    involved_kicker: "Toma acción",
+    involved_h2: "Participa",
+    involved_lead: "El Distrito 2 gana si todos participamos. Así puedes ayudar.",
+    neighbors_h4: "Habla con tus vecinos",
+    neighbors_p: "Cuéntales a las personas de tu calle que hay un candidato que realmente escucha sobre las cámaras Flock y la calidad del agua.",
+    volunteer_h4: "Sé voluntario",
+    volunteer_p: "Ayuda tocando puertas, repartiendo letreros o dedicando unas horas a un evento comunitario antes del día de las elecciones.",
+    vote_h4: "Sal a votar",
+    vote_p: "Asegúrate de estar registrado en tu dirección actual del Distrito 2 y ten un plan para votar.",
+    footer_name: "Nivethan Sethupathi para Concejal",
+    footer_contact: "¿Preguntas o quieres ser voluntario? <a class=\"email\" href=\"mailto:nivethan.sethupathi@gmail.com\">nivethan.sethupathi@gmail.com</a>",
+    footer_paid: "Pagado por Friends for Nivethan Sethupathi"
+  };
+
+  var els = document.querySelectorAll("[data-i18n]");
+  var en = { _title: document.title };
+  els.forEach(function(el){ en[el.dataset.i18n] = el.innerHTML; });
+
+  var btn = document.getElementById("lang-toggle");
+  var current = "en";
+
+  function apply(lang){
+    var dict = lang === "es" ? es : en;
+    els.forEach(function(el){ el.innerHTML = dict[el.dataset.i18n]; });
+    document.title = dict._title;
+    document.documentElement.lang = lang;
+    btn.textContent = lang === "es" ? "English" : "Español";
+    btn.lang = lang === "es" ? "en" : "es";
+    btn.setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
+    current = lang;
+  }
+
+  btn.addEventListener("click", function(){
+    var next = current === "es" ? "en" : "es";
+    apply(next);
+    try { localStorage.setItem("lang", next); } catch (e) {}
+  });
+
+  var initial = new URLSearchParams(location.search).get("lang");
+  if (initial !== "es" && initial !== "en") {
+    try { initial = localStorage.getItem("lang"); } catch (e) { initial = null; }
+  }
+  if (initial !== "es" && initial !== "en") {
+    initial = (navigator.language || "").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+  }
+  if (initial === "es") apply("es");
+})();
+</script>
 
 </body>
 </html>
